@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BTS Merch — Arirang Tour</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #181825;
+    --border: rgba(255,255,255,0.08);
+    --border-hover: rgba(163,130,255,0.4);
+    --accent: #a382ff;
+    --accent2: #ff82c8;
+    --accent3: #82d4ff;
+    --text: #f0eefa;
+    --text-muted: #8a87a0;
+    --gold: #e8c97a;
+    --success: #7affb8;
+    --error: #ff7a82;
+    --input-bg: rgba(255,255,255,0.04);
+    --card-radius: 16px;
+    --transition: 0.2s cubic-bezier(0.4,0,0.2,1);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 10%, rgba(163,130,255,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(255,130,200,0.06) 0%, transparent 55%),
+      radial-gradient(ellipse 40% 30% at 50% 50%, rgba(130,212,255,0.04) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .star {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--d, 4s) ease-in-out infinite var(--delay, 0s);
+    opacity: var(--op, 0.4);
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: var(--op, 0.4); transform: scale(1); }
+    50% { opacity: 0.1; transform: scale(0.5); }
+  }
+  .header {
+    position: relative; z-index: 10;
+    text-align: center;
+    padding: 60px 20px 40px;
+    border-bottom: 1px solid var(--border);
+  }
+  .header-eyebrow { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; font-weight: 500; }
+  .header h1 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--text) 0%, var(--accent) 50%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  .header-subtitle { color: var(--text-muted); font-size: 0.9rem; letter-spacing: 0.15em; text-transform: uppercase; }
+  .header-divider { display: flex; align-items: center; gap: 16px; justify-content: center; margin-top: 28px; }
+  .header-divider span { height: 1px; width: 60px; background: linear-gradient(90deg, transparent, var(--accent)); }
+  .header-divider span:last-child { background: linear-gradient(90deg, var(--accent2), transparent); }
+  .header-divider .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+  .container { position: relative; z-index: 10; max-width: 860px; margin: 0 auto; padding: 48px 20px 80px; }
+  .section { margin-bottom: 48px; }
+  .section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+  .section-number {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: white; font-size: 12px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .section-title { font-family: 'Noto Serif KR', serif; font-size: 1.1rem; font-weight: 600; color: var(--text); letter-spacing: 0.01em; }
+  .section-line { flex: 1; height: 1px; background: var(--border); }
+  .field-group { display: grid; gap: 20px; }
+  .field-group.cols-2 { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 600px) { .field-group.cols-2 { grid-template-columns: 1fr; } }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  label { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); font-weight: 500; }
+  label .req { color: var(--accent2); margin-left: 3px; }
+  input[type="text"], input[type="email"], input[type="tel"], textarea, select {
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 300;
+    padding: 12px 16px;
+    transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+    outline: none;
+    width: 100%;
+  }
+  input[type="text"]:focus, input[type="email"]:focus, input[type="tel"]:focus, textarea:focus, select:focus {
+    border-color: var(--accent);
+    background: rgba(163,130,255,0.06);
+    box-shadow: 0 0 0 3px rgba(163,130,255,0.12);
+  }
+  input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.2); }
+  select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a87a0' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    cursor: pointer;
+  }
+  select option { background: #1a1a2e; color: var(--text); }
+  textarea { resize: vertical; min-height: 80px; }
+  .field-hint { font-size: 0.75rem; color: var(--text-muted); line-height: 1.5; margin-top: 2px; }
+  .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+  .product-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--card-radius);
+    overflow: hidden;
+    transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+    cursor: pointer;
+  }
+  .product-card:hover { border-color: var(--border-hover); box-shadow: 0 8px 32px rgba(163,130,255,0.12); transform: translateY(-2px); }
+  .product-card.selected { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(163,130,255,0.2), 0 8px 32px rgba(163,130,255,0.15); }
+  .product-image-wrap { position: relative; aspect-ratio: 1/1; background: var(--surface2); overflow: hidden; }
+  .product-image-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+  .product-card:hover .product-image-wrap img { transform: scale(1.04); }
+  .product-image-placeholder {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+    background: linear-gradient(135deg, var(--surface2) 0%, rgba(163,130,255,0.06) 100%);
+  }
+  .product-image-placeholder svg { opacity: 0.25; }
+  .product-image-placeholder span { font-size: 0.7rem; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; }
+  .product-info { padding: 14px 16px 16px; }
+  .product-name { font-size: 0.88rem; font-weight: 500; color: var(--text); margin-bottom: 12px; line-height: 1.35; }
+  .product-controls { display: none; flex-direction: column; gap: 10px; animation: fadeIn 0.2s ease; }
+  .product-card.selected .product-controls { display: flex; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .product-select-row { display: flex; align-items: center; gap: 10px; }
+  .product-checkbox {
+    width: 20px; height: 20px;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    background: var(--input-bg);
+    display: flex; align-items: center; justify-content: center;
+    transition: all var(--transition);
+    flex-shrink: 0; cursor: pointer;
+  }
+  .product-card.selected .product-checkbox { background: var(--accent); border-color: var(--accent); }
+  .product-checkbox svg { display: none; }
+  .product-card.selected .product-checkbox svg { display: block; }
+  .add-product-btn { font-size: 0.75rem; color: var(--text-muted); font-weight: 400; }
+  .qty-size-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .qty-size-row label { font-size: 0.7rem; }
+  .qty-size-row input[type="number"], .qty-size-row select { padding: 8px 10px; font-size: 0.85rem; border-radius: 8px; }
+  .qty-size-row input[type="number"] { -moz-appearance: textfield; }
+  .qty-size-row input[type="number"]::-webkit-outer-spin-button,
+  .qty-size-row input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .delivery-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+  @media (max-width: 500px) { .delivery-options { grid-template-columns: 1fr; } }
+  .delivery-option {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    cursor: pointer;
+    transition: all var(--transition);
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .delivery-option:hover { border-color: rgba(163,130,255,0.3); background: rgba(163,130,255,0.04); }
+  .delivery-option.active { border-color: var(--accent); background: rgba(163,130,255,0.07); box-shadow: 0 0 0 3px rgba(163,130,255,0.1); }
+  .delivery-radio {
+    width: 18px; height: 18px; border-radius: 50%;
+    border: 1.5px solid var(--border);
+    flex-shrink: 0; margin-top: 2px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all var(--transition);
+  }
+  .delivery-option.active .delivery-radio { border-color: var(--accent); background: var(--accent); }
+  .delivery-radio::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: white; display: none; }
+  .delivery-option.active .delivery-radio::after { display: block; }
+  .delivery-label { font-size: 0.88rem; font-weight: 500; color: var(--text); line-height: 1.3; }
+  .delivery-sub { font-size: 0.75rem; color: var(--text-muted); margin-top: 3px; line-height: 1.4; }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+  .panel-inner { padding: 24px; display: flex; flex-direction: column; gap: 20px; }
+  .info-box {
+    background: rgba(163,130,255,0.07);
+    border: 1px solid rgba(163,130,255,0.2);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 0.83rem; color: var(--text-muted); line-height: 1.6;
+  }
+  .info-box strong { color: var(--accent); font-weight: 500; }
+  .shipping-options { display: flex; flex-direction: column; gap: 10px; }
+  .shipping-opt {
+    background: var(--surface2);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 12px;
+    transition: all var(--transition);
+  }
+  .shipping-opt:hover { border-color: rgba(163,130,255,0.3); }
+  .shipping-opt.active { border-color: var(--accent); background: rgba(163,130,255,0.07); }
+  .shipping-radio {
+    width: 16px; height: 16px; border-radius: 50%;
+    border: 1.5px solid var(--border);
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all var(--transition);
+  }
+  .shipping-opt.active .shipping-radio { border-color: var(--accent); background: var(--accent); }
+  .shipping-radio::after { content: ''; width: 5px; height: 5px; border-radius: 50%; background: white; display: none; }
+  .shipping-opt.active .shipping-radio::after { display: block; }
+  .shipping-name { font-size: 0.88rem; font-weight: 500; color: var(--text); }
+  .shipping-price { font-size: 0.8rem; color: var(--gold); font-weight: 500; }
+  .shipping-time { font-size: 0.75rem; color: var(--text-muted); margin-left: auto; }
+  .address-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 560px) { .address-grid { grid-template-columns: 1fr; } }
+  .address-grid .field-full { grid-column: 1 / -1; }
+  .file-upload-area {
+    background: var(--input-bg);
+    border: 1.5px dashed var(--border);
+    border-radius: 12px;
+    padding: 32px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all var(--transition);
+    position: relative;
+  }
+  .file-upload-area:hover, .file-upload-area.dragging { border-color: var(--accent); background: rgba(163,130,255,0.05); }
+  .file-upload-area input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+  .file-upload-icon { margin: 0 auto 12px; width: 44px; height: 44px; background: rgba(163,130,255,0.12); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  .file-upload-label { font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; }
+  .file-upload-label strong { color: var(--accent); font-weight: 500; }
+  .file-name-display { margin-top: 10px; font-size: 0.8rem; color: var(--success); display: none; }
+  .submit-section { text-align: center; padding-top: 12px; }
+  .submit-btn {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border: none; border-radius: 50px;
+    color: white; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem; font-weight: 500;
+    letter-spacing: 0.08em;
+    padding: 16px 52px;
+    transition: all var(--transition);
+    position: relative; overflow: hidden;
+    text-transform: uppercase;
+  }
+  .submit-btn::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent); opacity: 0; transition: opacity var(--transition); }
+  .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(163,130,255,0.35); }
+  .submit-btn:hover::before { opacity: 1; }
+  .submit-btn:active { transform: translateY(0); }
+  .submit-note { margin-top: 14px; font-size: 0.75rem; color: var(--text-muted); line-height: 1.6; }
+  .panel-hidden { display: none; }
+  .panel-hidden.visible { display: block; animation: fadeIn 0.3s ease; }
+  .separator { height: 1px; background: var(--border); margin: 8px 0; }
+  .warn-box { background: rgba(232,201,122,0.07); border: 1px solid rgba(232,201,122,0.25); border-radius: 10px; padding: 12px 16px; font-size: 0.82rem; color: rgba(232,201,122,0.9); line-height: 1.6; }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+  .footer { position: relative; z-index: 10; text-align: center; padding: 32px 20px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.75rem; letter-spacing: 0.12em; }
+  .section { opacity: 0; transform: translateY(20px); animation: slideUp 0.5s ease forwards; }
+  .section:nth-child(1) { animation-delay: 0.1s; }
+  .section:nth-child(2) { animation-delay: 0.2s; }
+  .section:nth-child(3) { animation-delay: 0.3s; }
+  .section:nth-child(4) { animation-delay: 0.4s; }
+  .section:nth-child(5) { animation-delay: 0.5s; }
+  @keyframes slideUp { to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<header class="header">
+  <div class="header-eyebrow">💜 BTS Merch</div>
+  <h1>Arirang Tour</h1>
+  <p class="header-subtitle">Formulario de Pedido</p>
+  <div class="header-divider">
+    <span></span>
+    <div class="dot"></div>
+    <span></span>
+  </div>
+</header>
+
+<main class="container">
+<form id="orderForm" novalidate>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">1</div>
+      <div class="section-title">Datos Personales</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="field-group cols-2">
+      <div class="field">
+        <label for="nombre">Nombre completo <span class="req">*</span></label>
+        <input type="text" id="nombre" name="nombre" placeholder="Nombre + primer apellido" required>
+      </div>
+      <div class="field">
+        <label for="instagram">Usuario de Instagram <span class="req">*</span></label>
+        <input type="text" id="instagram" name="instagram" placeholder="@tuusuario" required>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">2</div>
+      <div class="section-title">Haz tu Pedido</div>
+      <div class="section-line"></div>
+    </div>
+    <p class="field-hint" style="margin-bottom: 20px;">Selecciona los productos que deseas. Haz clic en cada tarjeta para elegir talla y cantidad.</p>
+    <div class="products-grid" id="productsGrid"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">3</div>
+      <div class="section-title">Método de Entrega</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="delivery-options">
+      <div class="delivery-option" data-delivery="cdmx" onclick="selectDelivery(this)">
+        <div class="delivery-radio"></div>
+        <div>
+          <div class="delivery-label">🏙️ Entrega Personal CDMX</div>
+          <div class="delivery-sub">Sábado 28 de Marzo</div>
+        </div>
+      </div>
+      <div class="delivery-option" data-delivery="envio" onclick="selectDelivery(this)">
+        <div class="delivery-radio"></div>
+        <div>
+          <div class="delivery-label">📦 Envío Nacional</div>
+          <div class="delivery-sub">Paquetería a todo México</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="panelCDMX" class="panel panel-hidden">
+      <div class="panel-inner">
+        <div class="info-box">
+          <strong>📍 Lugar de entrega:</strong> A un costado del Palacio de Bellas Artes (a un lado de la salida del metro).<br>
+          <strong>🕐 Horario:</strong> 11:30 – 2:00 p.m. los días sábados.<br>
+          Si no puedes ir personalmente, puedes enviar a alguien más a recoger tu paquete.
+        </div>
+        <div class="field">
+          <label for="representante">Nombre de quien recogerá el pedido (si no eres tú)</label>
+          <input type="text" id="representante" name="representante" placeholder="Déjalo en blanco si irás tú mismo/a">
+          <p class="field-hint">Solo llena este campo si enviarás a alguien en tu lugar.</p>
+        </div>
+        <div class="field">
+          <label for="fecha_entrega">¿Qué sábado recogerás tu pedido? <span class="req">*</span></label>
+          <input type="text" id="fecha_entrega" name="fecha_entrega" placeholder="Ej: Sábado 28 de marzo">
+          <p class="field-hint">Escribe la fecha del sábado en que pasarás a recoger tu pedido.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="panelEnvio" class="panel panel-hidden">
+      <div class="panel-inner">
+        <div class="warn-box">
+          ⚠️ Si elegiste paquetería privada, verifica antes de pagar que tu envío <strong>no tiene costo extra por zona extendida</strong>.
+        </div>
+        <div class="field">
+          <label>Elige tu paquetería <span class="req">*</span></label>
+          <div class="shipping-options">
+            <div class="shipping-opt" data-shipping="correos" onclick="selectShipping(this)">
+              <div class="shipping-radio"></div>
+              <div><div class="shipping-name">Correos de México</div><div class="shipping-time">15 – 20 días hábiles</div></div>
+              <span class="shipping-price">$70</span>
+            </div>
+            <div class="shipping-opt" data-shipping="dhl" onclick="selectShipping(this)">
+              <div class="shipping-radio"></div>
+              <div><div class="shipping-name">DHL Express</div><div class="shipping-time">Máx. 3 días hábiles</div></div>
+              <span class="shipping-price">$200</span>
+            </div>
+            <div class="shipping-opt" data-shipping="fedex" onclick="selectShipping(this)">
+              <div class="shipping-radio"></div>
+              <div><div class="shipping-name">FedEx</div><div class="shipping-time">5 – 8 días hábiles</div></div>
+              <span class="shipping-price">$170</span>
+            </div>
+            <div class="shipping-opt" data-shipping="uber" onclick="selectShipping(this)">
+              <div class="shipping-radio"></div>
+              <div><div class="shipping-name">Uber / Didi</div><div class="shipping-time">Una vez listo tu pedido te compartimos ubicación</div></div>
+              <span class="shipping-price">Variable</span>
+            </div>
+          </div>
+        </div>
+        <div class="separator"></div>
+        <p style="font-size:0.82rem; color: var(--text-muted); font-weight:500; letter-spacing:0.05em;">📋 DATOS DE ENVÍO — Verifica que estén completos y correctos</p>
+        <div class="address-grid">
+          <div class="field field-full">
+            <label for="addr_nombre">Nombre completo <span class="req">*</span></label>
+            <input type="text" id="addr_nombre" name="addr_nombre" placeholder="Nombre del destinatario">
+          </div>
+          <div class="field">
+            <label for="addr_calle">Calle <span class="req">*</span></label>
+            <input type="text" id="addr_calle" name="addr_calle" placeholder="Nombre de la calle">
+          </div>
+          <div class="field">
+            <label for="addr_numero">Número de Casa <span class="req">*</span></label>
+            <input type="text" id="addr_numero" name="addr_numero" placeholder="Ext. / Int.">
+          </div>
+          <div class="field">
+            <label for="addr_colonia">Colonia / Fraccionamiento <span class="req">*</span></label>
+            <input type="text" id="addr_colonia" name="addr_colonia" placeholder="Tu colonia">
+          </div>
+          <div class="field">
+            <label for="addr_cp">Código Postal <span class="req">*</span></label>
+            <input type="text" id="addr_cp" name="addr_cp" placeholder="5 dígitos">
+          </div>
+          <div class="field">
+            <label for="addr_ciudad">Ciudad / Municipio y Estado <span class="req">*</span></label>
+            <input type="text" id="addr_ciudad" name="addr_ciudad" placeholder="Ej: Monterrey, Nuevo León">
+          </div>
+          <div class="field">
+            <label for="addr_telefono">Número telefónico <span class="req">*</span></label>
+            <input type="tel" id="addr_telefono" name="addr_telefono" placeholder="10 dígitos">
+          </div>
+          <div class="field">
+            <label for="addr_referencia">Referencia</label>
+            <input type="text" id="addr_referencia" name="addr_referencia" placeholder="Casa azul, entre calles X y Y…">
+          </div>
+          <div class="field field-full">
+            <label for="addr_email">Correo electrónico <span class="req">*</span></label>
+            <input type="email" id="addr_email" name="addr_email" placeholder="Para enviarte tu número de guía">
+            <p class="field-hint">Te enviaremos tu número de rastreo a este correo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">4</div>
+      <div class="section-title">Comprobante de Pago</div>
+      <div class="section-line"></div>
+    </div>
+    <div class="info-box" style="margin-bottom: 20px;">
+      💳 En el concepto de la transferencia, escribe <strong>tu nombre</strong> para identificar tu pago.
+    </div>
+    <div class="field">
+      <label>Sube tu comprobante <span class="req">*</span></label>
+      <div class="file-upload-area" id="fileDropArea">
+        <input type="file" id="comprobante" name="comprobante" accept="image/*,.pdf" required>
+        <div class="file-upload-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+        </div>
+        <div class="file-upload-label">
+          <strong>Haz clic o arrastra</strong> tu comprobante aquí<br>
+          <span style="font-size:0.75rem">Formatos: JPG, PNG, PDF · Máx. 10 MB</span>
+        </div>
+        <div class="file-name-display" id="fileNameDisplay"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="submit-section">
+    <button type="submit" class="submit-btn">✦ Enviar Pedido</button>
+    <p class="submit-note">
+      Al enviar este formulario confirmas que los datos proporcionados son correctos.<br>
+      Recibirás confirmación a través de Instagram. 💜
+    </p>
+  </div>
+
+</form>
+</main>
+
+<footer class="footer">
+  BTS ARMY México — Arirang Tour Merch &nbsp;·&nbsp; 💜 Purple You
+</footer>
+
+<script>
+// ---- Stars ----
+const starsContainer = document.getElementById('stars');
+for (let i = 0; i < 120; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  s.style.cssText = `
+    left:${Math.random()*100}%;top:${Math.random()*100}%;
+    --d:${3+Math.random()*5}s;--delay:-${Math.random()*8}s;
+    --op:${0.15+Math.random()*0.5};
+    width:${Math.random()<0.3?3:2}px;height:${Math.random()<0.3?3:2}px;
+  `;
+  starsContainer.appendChild(s);
+}
+
+// ============================================================
+//  🖼️  IDs DE IMÁGENES EN GOOGLE DRIVE
+//  Cómo obtener el ID: clic derecho → Compartir → Cualquier
+//  persona con el link → copia el ID de la URL:
+//  drive.google.com/file/d/  👉 ESTE_ES_EL_ID 👈  /view
+// ============================================================
+const DRIVE_IMG = {
+  cardholder:             '1HK_BrOlxJ9YPceld-RRAL-i5TS7_rMl7',
+  llavero:                '1efVBN51XWdvHrF8CbyATVlRzPZz6b_CW',
+  playera_blanca_army:    '1CUjt03gJsITgDNfBfm5KACv6vFRpZEKF',
+  playera_rosa_army:      '1SWKBoFk9cLmEGRRdHxgbUwQhi76ZuWB5',
+  playera_crema_army:     '12CAEauD9pdiKraiQIxIHo3b3hxaMGnzr',
+  playera_negra_army:     '1u1jnG_ZdxeJH9xk_nCHmh0-CYKf9xj7x',
+  playera_blanca_arirang: '1JTp2MSPxM-JEX2X_wpfPas8CCv5FeHRL',
+  playera_negra_arirang:  '1-twU4zoZQl4xkuqeSoiLzzoRMzGtKT23',
+  sudadera_negra:         '1JF2LmfBCcygfy0NUbdni0pIhY4IalU5j',
+  tote_bag:               '1sODCQl0ljRV9md1h4tzwCveAcjwQqO6Z',
+};
+
+function driveUrl(id) {
+  return id ? `https://drive.google.com/thumbnail?id=${id}&sz=w400` : '';
+}
+
+// ---- Products ----
+const SIZES_PLAYERA  = ['S','M','L','XL','XXL'];
+const SIZES_SUDADERA = ['S','M','L','XL'];
+const NO_SIZE = null;
+
+const products = [
+  { id: 'cardholder',             name: 'Cardholder Arirang',                    sizes: NO_SIZE },
+  { id: 'llavero',                name: 'Llavero Arirang',                        sizes: NO_SIZE },
+  { id: 'playera_blanca_army',    name: 'Playera Blanca Army (muñeca Lele)',      sizes: SIZES_PLAYERA },
+  { id: 'playera_rosa_army',      name: 'Playera Rosa Pastel Army (muñeca Lele)', sizes: SIZES_PLAYERA },
+  { id: 'playera_crema_army',     name: 'Playera Crema Army (muñeca Lele)',       sizes: SIZES_PLAYERA },
+  { id: 'playera_negra_army',     name: 'Playera Negra Army (muñeca Lele)',       sizes: SIZES_PLAYERA },
+  { id: 'playera_blanca_arirang', name: 'Playera Blanca Arirang Tour',            sizes: SIZES_PLAYERA },
+  { id: 'playera_negra_arirang',  name: 'Playera Negra Arirang Tour',             sizes: SIZES_PLAYERA },
+  { id: 'sudadera_negra',         name: 'Sudadera Cierre Negra Arirang Tour',     sizes: SIZES_SUDADERA },
+  { id: 'tote_bag',               name: 'Tote Bag Arirang',                       sizes: NO_SIZE },
+];
+
+function buildProductCards() {
+  const grid = document.getElementById('productsGrid');
+  grid.innerHTML = '';
+  products.forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'product-card';
+    card.id = `card_${p.id}`;
+    card.onclick = (e) => {
+      if (e.target.closest('.product-controls')) return;
+      toggleProduct(p.id);
+    };
+    const sizesHtml = p.sizes
+      ? `<div class="field"><label>Talla</label><select name="size_${p.id}" id="size_${p.id}">
+          ${p.sizes.map(s => `<option value="${s}">${s}</option>`).join('')}
+         </select></div>`
+      : '';
+    const imgSrc = driveUrl(DRIVE_IMG[p.id]);
+    const placeholder = `<div class="product-image-placeholder"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>Sin imagen</span></div>`;
+    const imgContent = imgSrc
+      ? `<img src="${imgSrc}" alt="${p.name}" loading="lazy" onerror="this.outerHTML=\`${placeholder}\`">`
+      : placeholder;
+    card.innerHTML = `
+      <div class="product-image-wrap">${imgContent}</div>
+      <div class="product-info">
+        <div class="product-name">${p.name}</div>
+        <div class="product-select-row">
+          <div class="product-checkbox" id="chk_${p.id}">
+            <svg width="11" height="9" viewBox="0 0 11 9" fill="none">
+              <path d="M1 4L4 7.5L10 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="add-product-btn" id="addBtn_${p.id}">Agregar al pedido</span>
+        </div>
+        <div class="product-controls" id="ctrl_${p.id}">
+          <div class="qty-size-row">
+            <div class="field">
+              <label>Cantidad</label>
+              <input type="number" name="qty_${p.id}" id="qty_${p.id}" min="1" max="20" value="1" onclick="event.stopPropagation()">
+            </div>
+            ${sizesHtml}
+          </div>
+        </div>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+
+// ✅ Esta función faltaba — es la que activa/desactiva cada producto
+function toggleProduct(id) {
+  const card = document.getElementById(`card_${id}`);
+  const isSelected = card.classList.contains('selected');
+  card.classList.toggle('selected', !isSelected);
+  document.getElementById(`addBtn_${id}`).textContent =
+    isSelected ? 'Agregar al pedido' : 'En tu pedido ✓';
+}
+
+// ---- Delivery ----
+function selectDelivery(el) {
+  document.querySelectorAll('.delivery-option').forEach(d => d.classList.remove('active'));
+  el.classList.add('active');
+  const type = el.dataset.delivery;
+  document.getElementById('panelCDMX').classList.toggle('visible', type === 'cdmx');
+  document.getElementById('panelEnvio').classList.toggle('visible', type === 'envio');
+}
+
+// ---- Shipping ----
+function selectShipping(el) {
+  document.querySelectorAll('.shipping-opt').forEach(s => s.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ---- File upload ----
+document.getElementById('comprobante').addEventListener('change', function() {
+  const disp = document.getElementById('fileNameDisplay');
+  if (this.files[0]) { disp.textContent = '✓ ' + this.files[0].name; disp.style.display = 'block'; }
+});
+const dropArea = document.getElementById('fileDropArea');
+['dragenter','dragover'].forEach(e => dropArea.addEventListener(e, ev => { ev.preventDefault(); dropArea.classList.add('dragging'); }));
+['dragleave','drop'].forEach(e => dropArea.addEventListener(e, ev => { ev.preventDefault(); dropArea.classList.remove('dragging'); }));
+dropArea.addEventListener('drop', ev => {
+  const file = ev.dataTransfer.files[0];
+  if (file) {
+    const dt = new DataTransfer(); dt.items.add(file);
+    document.getElementById('comprobante').files = dt.files;
+    const disp = document.getElementById('fileNameDisplay');
+    disp.textContent = '✓ ' + file.name; disp.style.display = 'block';
+  }
+});
+
+// ---- Apps Script URL ----
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxkwZ1bBiL4WOFtQWpjRTjLajDN51rIhAlt2nP6rIsZm0ZcSKarAl5DSusq6y-DLc0eJg/exec';
+
+// ---- Submit ----
+document.getElementById('orderForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const btn = document.querySelector('.submit-btn');
+
+  const productsData = {};
+  products.forEach(p => {
+    const card = document.getElementById(`card_${p.id}`);
+    productsData[p.id] = {
+      selected: card && card.classList.contains('selected'),
+      qty: parseInt(document.getElementById(`qty_${p.id}`)?.value || '1'),
+      size: document.getElementById(`size_${p.id}`)?.value || null,
+    };
+  });
+
+  const deliveryEl     = document.querySelector('.delivery-option.active');
+  const shippingEl     = document.querySelector('.shipping-opt.active');
+  const comprobanteFile = document.getElementById('comprobante').files[0];
+  let comprobanteB64   = null, comprobanteMime = null;
+  if (comprobanteFile) {
+    comprobanteB64  = await fileToBase64(comprobanteFile);
+    comprobanteMime = comprobanteFile.type;
+  }
+
+  const payload = {
+    nombre:          document.getElementById('nombre').value.trim(),
+    instagram:       document.getElementById('instagram').value.trim(),
+    products:        productsData,
+    deliveryMethod:  deliveryEl ? deliveryEl.dataset.delivery : '',
+    representante:   document.getElementById('representante')?.value.trim() || '',
+    fecha_entrega:   document.getElementById('fecha_entrega')?.value.trim() || '',
+    paqueteria:      shippingEl ? shippingEl.dataset.shipping : '',
+    addr_nombre:     document.getElementById('addr_nombre')?.value.trim() || '',
+    addr_calle:      document.getElementById('addr_calle')?.value.trim() || '',
+    addr_numero:     document.getElementById('addr_numero')?.value.trim() || '',
+    addr_colonia:    document.getElementById('addr_colonia')?.value.trim() || '',
+    addr_cp:         document.getElementById('addr_cp')?.value.trim() || '',
+    addr_ciudad:     document.getElementById('addr_ciudad')?.value.trim() || '',
+    addr_telefono:   document.getElementById('addr_telefono')?.value.trim() || '',
+    addr_referencia: document.getElementById('addr_referencia')?.value.trim() || '',
+    addr_email:      document.getElementById('addr_email')?.value.trim() || '',
+    comprobante:     comprobanteB64,
+    comprobanteMime,
+  };
+
+  btn.textContent = '⏳ Enviando pedido…';
+  btn.disabled = true;
+
+  try {
+    const res  = await fetch(APPS_SCRIPT_URL, { method: 'POST', body: JSON.stringify(payload) });
+    const json = await res.json();
+    if (json.ok) {
+      btn.textContent = '💜 ¡Pedido enviado!';
+      btn.style.background = 'linear-gradient(135deg, #7affb8, #4dd9ff)';
+      btn.style.color = '#0a0a0f';
+    } else { throw new Error(json.message || 'Error desconocido'); }
+  } catch (err) {
+    btn.textContent = '❌ Error — intenta de nuevo';
+    btn.style.background = 'linear-gradient(135deg, #ff7a82, #ff4d6d)';
+    btn.disabled = false;
+    console.error(err);
+  }
+});
+
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload  = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+// ---- Init ----
+buildProductCards();
+</script>
+</body>
+</html>
